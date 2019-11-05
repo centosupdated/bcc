@@ -4,22 +4,18 @@
 %bcond_without llvm_static
 
 Name:           bcc
-Version:        0.7.0
-Release:        5%{?dist}
+Version:        0.8.0
+Release:        4%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         uflow-str-bytes.patch
-Patch1:         fix-killsnoop.py-srr-bytes-type-error-2007.patch
-Patch2:         Tools-fixes-2009.patch
-Patch3:         Bytes-string-encoding-2004.patch
-Patch4:         covscan-fix-miscellaneaous-errors-2003.patch
-Patch5:         tools-prepare-block-tools-for-the-removing-of-legacy.patch
-Patch6:         biolatency-Fix-disks-bpf_probe_read-1980.patch
-Patch7:         manpage-remove-non-existent-p-option-from-the-biotop.patch
-# tests/cc doesn't compile on s390x, so disable it until we have a better fix
-Patch10:        Disable-tests-cc.patch
+Patch0:         %{name}-%{version}-usdt-s390x.patch
+Patch1:         %{name}-%{version}-print_log2_hist-check-and-skip-possible-paddings-215.patch
+Patch2:         %{name}-%{version}-tools-fix-some-python3-bytes-vs-strings-issues-2205.patch
+Patch3:         %{name}-%{version}-fix-b.support_raw_tracepoint-for-5.0-kernel.patch
+Patch4:         %{name}-%{version}-tools-fix-runqslower-warning.patch
+Patch5:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -102,20 +98,7 @@ Requires:       kernel-devel
 Command line tools for BPF Compiler Collection (BCC)
 
 %prep
-%setup
-
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-
-%ifarch s390x
-%patch10 -p1
-%endif
+%autosetup -p1
 
 %build
 %cmake . \
@@ -192,9 +175,15 @@ done
 %exclude %{_datadir}/%{name}/tools/old/
 # inject relies on BPF_KPROBE_OVERRIDE which is not set on RHEL 8
 %exclude %{_datadir}/%{name}/tools/inject
+%exclude %{_datadir}/%{name}/tools/doc/inject_example.txt
+%exclude %{_mandir}/man8/bcc-inject.8.gz
 # Neither btrfs nor zfs are available on RHEL8
 %exclude %{_datadir}/%{name}/tools/btrfs*
+%exclude %{_datadir}/%{name}/tools/doc/btrfs*
+%exclude %{_mandir}/man8/bcc-btrfs*
 %exclude %{_datadir}/%{name}/tools/zfs*
+%exclude %{_datadir}/%{name}/tools/doc/zfs*
+%exclude %{_mandir}/man8/bcc-zfs*
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -204,6 +193,26 @@ done
 
 
 %changelog
+* Tue Aug 06 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-4
+- remove unstable statement from the man pages
+
+* Wed Jul 03 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-3
+- fix b.support_raw_tracepoint
+- fix runqslower warning
+
+* Wed May 15 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-2
+- Rebuild for llvm 8
+
+* Thu Apr 11 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-1
+- Rebase on bcc-8.0.0
+- Replace the temporary s390x workaround by a proper fix
+- Remove the doc of excluded tool from the package
+- Fix print_log2_hist
+- Fix yet a few other python3 bytes vs strings issues
+
+* Mon Mar 25 2019 Jerome Marchand <jmarchan@redhat.com> - 0.7.0-6
+- Add CI gating
+
 * Thu Dec 13 2018 Jerome Marchand <jmarchan@redhat.com> - 0.7.0-5
 - Fix biolatency -D
 - Fix biotop manpage
