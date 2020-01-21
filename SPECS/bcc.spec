@@ -4,15 +4,23 @@
 %bcond_without llvm_static
 
 Name:           bcc
-Version:        0.8.0
+Version:        0.11.0
 Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         %{name}-%{version}-usdt-s390x.patch
-Patch1:         %{name}-%{version}-print_log2_hist-check-and-skip-possible-paddings-215.patch
-Patch2:         %{name}-%{version}-tools-fix-some-python3-bytes-vs-strings-issues-2205.patch
+# Generate source tarball until upstream bug is fixed
+# See https://github.com/iovisor/bcc/issues/2261
+# To generate the tarball, use the following commands
+# git clone -b "v0.11.0" --single-branch --depth 1 url bcc-0.11.0
+# pushd bcc-0.11.0
+# git submodule update --init
+# popd
+# tar zcvf bcc-0.11.0.tar.gz bcc-0.11.0/
+#Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.gz
+Patch1:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
+patch2:         %{name}-%{version}-man-add-missing-c-option-to-tcpretrans-synopsis.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -145,11 +153,11 @@ done
 %doc README.md
 %license LICENSE.txt
 %{_libdir}/lib%{name}.so.*
-%{_libdir}/libbpf.so.*
+%{_libdir}/libbcc_bpf.so.*
 
 %files devel
 %{_libdir}/lib%{name}.so
-%{_libdir}/libbpf.so
+%{_libdir}/libbcc_bpf.so
 %{_libdir}/pkgconfig/lib%{name}.pc
 %{_includedir}/%{name}/
 
@@ -181,6 +189,10 @@ done
 %exclude %{_datadir}/%{name}/tools/zfs*
 %exclude %{_datadir}/%{name}/tools/doc/zfs*
 %exclude %{_mandir}/man8/bcc-zfs*
+# criticalstat relies on CONFIG_PREEMPTIRQ_EVENTS which is disabled on RHEL 8
+%exclude %{_datadir}/%{name}/tools/criticalstat
+%exclude %{_datadir}/%{name}/tools/doc/criticalstat_example.txt
+%exclude %{_mandir}/man8/criticalstat.8
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -190,6 +202,26 @@ done
 
 
 %changelog
+* Wed Dec 04 2019 Jerome Marchand <jmarchan@redhat.com> - 0.11.0-2
+- Add -c option ton the synopsis of tcpretrans manpage
+
+* Tue Nov 26 2019 Jerome Marchand <jmarchan@redhat.com> - 0.11.0-1
+- Rebase to bcc-0.11.0
+- Reinstate the unstable comment patch that has been removed by mistake
+
+* Thu Oct 17 2019 Jerome Marchand <jmarchan@redhat.com> - 0.10.0-1
+- Rebase to bcc-0.10.0
+- Drop criticalstat
+- Fix regression on vfscount and runqslower
+- Rebuild on LLVM 9
+
+* Tue Aug 06 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-4
+- remove unstable statement from the man pages
+
+* Wed Jul 03 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-3
+- fix b.support_raw_tracepoint
+- fix runqslower warning
+
 * Wed May 15 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-2
 - Rebuild for llvm 8
 
