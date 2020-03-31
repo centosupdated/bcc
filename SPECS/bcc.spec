@@ -10,16 +10,24 @@
 %endif
 
 Name:           bcc
-Version:        0.8.0
+Version:        0.10.0
 Release:        1%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Generate source tarball until upstream bug is fixed
+# See https://github.com/iovisor/bcc/issues/2261
+# To generate the tarball, use the following commands
+# git clone -b "v0.10.0" --single-branch --depth 1 url bcc-0.10.0
+# pushd bcc-0.10.0
+# git submodule update --init
+# popd
+# tar zcvf bcc-0.10.0.tar.gz bcc-0.10.0/
+#Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.gz
 Patch0:         link-against-libLLVM.so-instead-of-static-libs.patch
 Patch1:         Fix-tools-for-RHEL-7.patch
-# tests/cc doesn't compile on s390x, so disable it until we have a better fix
-Patch10:         Disable-tests-cc.patch
+Patch2:         %{name}-%{version}-tools-fix-vfscount-output-when-no-duration-is-specif.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -93,13 +101,7 @@ Requires:       kernel-devel
 Command line tools for BPF Compiler Collection (BCC)
 
 %prep
-%setup
-%patch0 -p1
-%patch1 -p1
-
-%ifarch s390x
-%patch10 -p1
-%endif
+%autosetup -p1
 
 %build
 %cmake . \
@@ -141,11 +143,11 @@ mv %{buildroot}%{_datadir}/%{name}/examples %{buildroot}%{_docdir}/%{name}/
 %doc README.md
 %license LICENSE.txt
 %{_libdir}/lib%{name}.so.*
-%{_libdir}/libbpf.so.*
+%{_libdir}/libbcc_bpf.so.*
 
 %files devel
 %{_libdir}/lib%{name}.so
-%{_libdir}/libbpf.so
+%{_libdir}/libbcc_bpf.so
 %{_libdir}/pkgconfig/lib%{name}.pc
 %{_includedir}/%{name}/
 
@@ -165,8 +167,20 @@ mv %{buildroot}%{_datadir}/%{name}/examples %{buildroot}%{_docdir}/%{name}/
 %exclude %{_datadir}/%{name}/tools/old/
 # inject relies on BPF_KPROBE_OVERRIDE which is absent on RHEL 7
 %exclude %{_datadir}/%{name}/tools/inject
+%exclude %{_datadir}/%{name}/tools/doc/inject_example.txt
+%exclude %{_mandir}/man8/inject.8
 # ZFS isn't available on RHEL
 %exclude %{_datadir}/%{name}/tools/zfs*
+%exclude %{_datadir}/%{name}/tools/doc/zfs*
+%exclude %{_mandir}/man8/zfs*
+# criticalstat relies on CONFIG_PREEMPTIRQ_EVENTS which is absent on RHEL 7
+%exclude %{_datadir}/%{name}/tools/criticalstat
+%exclude %{_datadir}/%{name}/tools/doc/criticalstat_example.txt
+%exclude %{_mandir}/man8/criticalstat.8
+# tcpstates relies on sock:inet_sock_set_state which is absent on RHEL 7
+%exclude %{_datadir}/%{name}/tools/tcpstates
+%exclude %{_datadir}/%{name}/tools/doc/tcpstates_example.txt
+%exclude %{_mandir}/man8/tcpstates.8
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -176,6 +190,11 @@ mv %{buildroot}%{_datadir}/%{name}/examples %{buildroot}%{_docdir}/%{name}/
 
 
 %changelog
+* Tue Aug 06 2019 Jerome Marchand <jmarchan@redhat.com> - 0.10.0-1
+- Rebase on bcc-0.10.0
+- Fix regression of vfscount
+- Drop tools that relies on features unavailable on RHEL 7
+
 * Mon Jan 28 2019 Jerome Marchand <jmarchan@redhat.com> - 0.8.0-1
 - Rebase on bcc-8.0.0
 - Update libLLVM.so name for 7.0
