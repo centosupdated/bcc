@@ -4,23 +4,15 @@
 %bcond_without llvm_static
 
 Name:           bcc
-Version:        0.11.0
-Release:        2%{?dist}
+Version:        0.14.0
+Release:        1%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
-# Generate source tarball until upstream bug is fixed
-# See https://github.com/iovisor/bcc/issues/2261
-# To generate the tarball, use the following commands
-# git clone -b "v0.11.0" --single-branch --depth 1 url bcc-0.11.0
-# pushd bcc-0.11.0
-# git submodule update --init
-# popd
-# tar zcvf bcc-0.11.0.tar.gz bcc-0.11.0/
+# Upstream now provides a release with the git submodule embedded in it
+Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source0:        %{name}-%{version}.tar.gz
-Patch1:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
-patch2:         %{name}-%{version}-man-add-missing-c-option-to-tcpretrans-synopsis.patch
+Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -77,7 +69,7 @@ Examples for BPF Compiler Collection (BCC)
 %package -n python3-%{name}
 Summary:        Python3 bindings for BPF Compiler Collection (BCC)
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-%{?python_provide:%python_provide python3-%{srcname}}
+%{?python_provide:%python_provide python3-%{name}}
 
 %description -n python3-%{name}
 Python3 bindings for BPF Compiler Collection (BCC)
@@ -103,7 +95,7 @@ Requires:       kernel-devel
 Command line tools for BPF Compiler Collection (BCC)
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name}
 
 %build
 %cmake . \
@@ -156,6 +148,8 @@ done
 %{_libdir}/libbcc_bpf.so.*
 
 %files devel
+%exclude %{_libdir}/lib%{name}*.a
+%exclude %{_libdir}/lib%{name}*.la
 %{_libdir}/lib%{name}.so
 %{_libdir}/libbcc_bpf.so
 %{_libdir}/pkgconfig/lib%{name}.pc
@@ -202,6 +196,9 @@ done
 
 
 %changelog
+* Wed Apr 22 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-1
+- Rebase on bcc-0.14.0
+
 * Wed Dec 04 2019 Jerome Marchand <jmarchan@redhat.com> - 0.11.0-2
 - Add -c option ton the synopsis of tcpretrans manpage
 
