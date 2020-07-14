@@ -5,7 +5,7 @@
 
 Name:           bcc
 Version:        0.14.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -13,6 +13,10 @@ URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
+Patch1:         %{name}-%{version}-deadlock-print-a-more-explicit-message-when-pthread_.patch
+Patch2:         %{name}-%{version}-man-remove-non-existent-x-argument-from-tcpconnect-m.patch
+Patch3:         %{name}-%{version}-loader-suggest-to-install-the-right-kernel-devel-pac.patch
+Patch4:         %{name}-%{version}-tools-fix-a-python-3-map-issue-in-dbstat-and-dbslowe.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -186,7 +190,13 @@ done
 # criticalstat relies on CONFIG_PREEMPTIRQ_EVENTS which is disabled on RHEL 8
 %exclude %{_datadir}/%{name}/tools/criticalstat
 %exclude %{_datadir}/%{name}/tools/doc/criticalstat_example.txt
-%exclude %{_mandir}/man8/criticalstat.8
+%exclude %{_mandir}/man8/bcc-criticalstat.8.gz
+# compactsnoop is only supported on x86_64
+%ifnarch x86_64
+%exclude %{_datadir}/%{name}/tools/compactsnoop
+%exclude %{_datadir}/%{name}/tools/doc/compactsnoop_example.txt
+%exclude %{_mandir}/man8/bcc-compactsnoop.8.gz
+%endif
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -196,6 +206,14 @@ done
 
 
 %changelog
+* Thu Jun 11 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-2
+- Remove criticalstat manpage
+- Remove compactsnoop on non x86_64
+- Suggest to use --binary in deadlock
+- Remove non-existent argument from tcpconnect man page
+- Suggest to install the proper kernel-devel version
+- Fix dbstat and dbslower
+
 * Wed Apr 22 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-1
 - Rebase on bcc-0.14.0
 
