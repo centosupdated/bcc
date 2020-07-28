@@ -1,0 +1,28 @@
+From 1762f5c28832842ea2c67ab68feaf7fddb94a543 Mon Sep 17 00:00:00 2001
+From: Jerome Marchand <jmarchan@redhat.com>
+Date: Wed, 10 Jun 2020 11:30:35 +0200
+Subject: [PATCH 2/4] man: remove non-existent -x argument from tcpconnect man
+ page
+
+There's no -x option in tcpconnect. I don't know how it get into the
+man page sysnopsis, but it doesn't belong there.
+---
+ man/man8/tcpconnect.8 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/man/man8/tcpconnect.8 b/man/man8/tcpconnect.8
+index 60aac1e2..8180f0fe 100644
+--- a/man/man8/tcpconnect.8
++++ b/man/man8/tcpconnect.8
+@@ -2,7 +2,7 @@
+ .SH NAME
+ tcpconnect \- Trace TCP active connections (connect()). Uses Linux eBPF/bcc.
+ .SH SYNOPSIS
+-.B tcpconnect [\-h] [\-c] [\-t] [\-x] [\-p PID] [-P PORT] [\-\-cgroupmap MAPPATH]
++.B tcpconnect [\-h] [\-c] [\-t] [\-p PID] [-P PORT] [\-\-cgroupmap MAPPATH]
+ .SH DESCRIPTION
+ This tool traces active TCP connections (eg, via a connect() syscall;
+ accept() are passive connections). This can be useful for general
+-- 
+2.25.4
+
