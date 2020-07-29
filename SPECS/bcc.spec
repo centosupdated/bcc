@@ -5,7 +5,7 @@
 
 Name:           bcc
 Version:        0.14.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -17,6 +17,8 @@ Patch1:         %{name}-%{version}-deadlock-print-a-more-explicit-message-when-p
 Patch2:         %{name}-%{version}-man-remove-non-existent-x-argument-from-tcpconnect-m.patch
 Patch3:         %{name}-%{version}-loader-suggest-to-install-the-right-kernel-devel-pac.patch
 Patch4:         %{name}-%{version}-tools-fix-a-python-3-map-issue-in-dbstat-and-dbslowe.patch
+Patch5:          %{name}-%{version}-Add-KBUILD_MODNAME-flag-to-default-cflags.patch
+Patch6:          %{name}-%{version}-Delete-existing-kbuild_modname-definitions.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -206,6 +208,9 @@ done
 
 
 %changelog
+* Tue Jul 21 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-3
+- Add KBUILD_MODNAME flag to default cflags
+
 * Thu Jun 11 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-2
 - Remove criticalstat manpage
 - Remove compactsnoop on non x86_64
