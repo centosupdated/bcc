@@ -5,7 +5,7 @@
 
 Name:           bcc
 Version:        0.14.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -19,6 +19,9 @@ Patch3:         %{name}-%{version}-loader-suggest-to-install-the-right-kernel-de
 Patch4:         %{name}-%{version}-tools-fix-a-python-3-map-issue-in-dbstat-and-dbslowe.patch
 Patch5:          %{name}-%{version}-Add-KBUILD_MODNAME-flag-to-default-cflags.patch
 Patch6:          %{name}-%{version}-Delete-existing-kbuild_modname-definitions.patch
+Patch7:          %{name}-%{version}-Fix-KFUNC_PROBE-return-value.patch
+Patch8:          %{name}-%{version}-tools-opensnoop-Fix-compilation-problem.patch
+Patch9:          %{name}-%{version}-Forbid-trampolines-for-archs-other-than-x86_64.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -208,6 +211,10 @@ done
 
 
 %changelog
+* Wed Sep 02 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-4
+- Fix KFUNC_PROBE return value
+- Forbid trampolines on unsupported arches
+
 * Tue Jul 21 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-3
 - Add KBUILD_MODNAME flag to default cflags
 
