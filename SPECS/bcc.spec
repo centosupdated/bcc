@@ -4,8 +4,8 @@
 %bcond_without llvm_static
 
 Name:           bcc
-Version:        0.14.0
-Release:        4%{?dist}
+Version:        0.16.0
+Release:        1%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -13,15 +13,7 @@ URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
-Patch1:         %{name}-%{version}-deadlock-print-a-more-explicit-message-when-pthread_.patch
-Patch2:         %{name}-%{version}-man-remove-non-existent-x-argument-from-tcpconnect-m.patch
-Patch3:         %{name}-%{version}-loader-suggest-to-install-the-right-kernel-devel-pac.patch
-Patch4:         %{name}-%{version}-tools-fix-a-python-3-map-issue-in-dbstat-and-dbslowe.patch
-Patch5:          %{name}-%{version}-Add-KBUILD_MODNAME-flag-to-default-cflags.patch
-Patch6:          %{name}-%{version}-Delete-existing-kbuild_modname-definitions.patch
-Patch7:          %{name}-%{version}-Fix-KFUNC_PROBE-return-value.patch
-Patch8:          %{name}-%{version}-tools-opensnoop-Fix-compilation-problem.patch
-Patch9:          %{name}-%{version}-Forbid-trampolines-for-archs-other-than-x86_64.patch
+Patch1:         %{name}-%{version}-tools-tcptracer-fix-alignement-in-tcp_ipv6_event_t.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -211,6 +203,10 @@ done
 
 
 %changelog
+* Mon Oct 26 2020 Jerome Marchand <jmarchan@redhat.com> - 0.16.0-1
+- Rebase on bcc-0.16.0
+- Fix IPv6 ports
+
 * Wed Sep 02 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-4
 - Fix KFUNC_PROBE return value
 - Forbid trampolines on unsupported arches
