@@ -4,23 +4,24 @@
 %bcond_without llvm_static
 
 Name:           bcc
-Version:        0.11.0
-Release:        2%{?dist}
+Version:        0.14.0
+Release:        4%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
-# Generate source tarball until upstream bug is fixed
-# See https://github.com/iovisor/bcc/issues/2261
-# To generate the tarball, use the following commands
-# git clone -b "v0.11.0" --single-branch --depth 1 url bcc-0.11.0
-# pushd bcc-0.11.0
-# git submodule update --init
-# popd
-# tar zcvf bcc-0.11.0.tar.gz bcc-0.11.0/
+# Upstream now provides a release with the git submodule embedded in it
+Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source0:        %{name}-%{version}.tar.gz
-Patch1:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
-patch2:         %{name}-%{version}-man-add-missing-c-option-to-tcpretrans-synopsis.patch
+Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
+Patch1:         %{name}-%{version}-deadlock-print-a-more-explicit-message-when-pthread_.patch
+Patch2:         %{name}-%{version}-man-remove-non-existent-x-argument-from-tcpconnect-m.patch
+Patch3:         %{name}-%{version}-loader-suggest-to-install-the-right-kernel-devel-pac.patch
+Patch4:         %{name}-%{version}-tools-fix-a-python-3-map-issue-in-dbstat-and-dbslowe.patch
+Patch5:          %{name}-%{version}-Add-KBUILD_MODNAME-flag-to-default-cflags.patch
+Patch6:          %{name}-%{version}-Delete-existing-kbuild_modname-definitions.patch
+Patch7:          %{name}-%{version}-Fix-KFUNC_PROBE-return-value.patch
+Patch8:          %{name}-%{version}-tools-opensnoop-Fix-compilation-problem.patch
+Patch9:          %{name}-%{version}-Forbid-trampolines-for-archs-other-than-x86_64.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -77,7 +78,7 @@ Examples for BPF Compiler Collection (BCC)
 %package -n python3-%{name}
 Summary:        Python3 bindings for BPF Compiler Collection (BCC)
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-%{?python_provide:%python_provide python3-%{srcname}}
+%{?python_provide:%python_provide python3-%{name}}
 
 %description -n python3-%{name}
 Python3 bindings for BPF Compiler Collection (BCC)
@@ -103,7 +104,7 @@ Requires:       kernel-devel
 Command line tools for BPF Compiler Collection (BCC)
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name}
 
 %build
 %cmake . \
@@ -156,6 +157,8 @@ done
 %{_libdir}/libbcc_bpf.so.*
 
 %files devel
+%exclude %{_libdir}/lib%{name}*.a
+%exclude %{_libdir}/lib%{name}*.la
 %{_libdir}/lib%{name}.so
 %{_libdir}/libbcc_bpf.so
 %{_libdir}/pkgconfig/lib%{name}.pc
@@ -192,7 +195,13 @@ done
 # criticalstat relies on CONFIG_PREEMPTIRQ_EVENTS which is disabled on RHEL 8
 %exclude %{_datadir}/%{name}/tools/criticalstat
 %exclude %{_datadir}/%{name}/tools/doc/criticalstat_example.txt
-%exclude %{_mandir}/man8/criticalstat.8
+%exclude %{_mandir}/man8/bcc-criticalstat.8.gz
+# compactsnoop is only supported on x86_64
+%ifnarch x86_64
+%exclude %{_datadir}/%{name}/tools/compactsnoop
+%exclude %{_datadir}/%{name}/tools/doc/compactsnoop_example.txt
+%exclude %{_mandir}/man8/bcc-compactsnoop.8.gz
+%endif
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -202,6 +211,24 @@ done
 
 
 %changelog
+* Wed Sep 02 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-4
+- Fix KFUNC_PROBE return value
+- Forbid trampolines on unsupported arches
+
+* Tue Jul 21 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-3
+- Add KBUILD_MODNAME flag to default cflags
+
+* Thu Jun 11 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-2
+- Remove criticalstat manpage
+- Remove compactsnoop on non x86_64
+- Suggest to use --binary in deadlock
+- Remove non-existent argument from tcpconnect man page
+- Suggest to install the proper kernel-devel version
+- Fix dbstat and dbslower
+
+* Wed Apr 22 2020 Jerome Marchand <jmarchan@redhat.com> - 0.14.0-1
+- Rebase on bcc-0.14.0
+
 * Wed Dec 04 2019 Jerome Marchand <jmarchan@redhat.com> - 0.11.0-2
 - Add -c option ton the synopsis of tcpretrans manpage
 
