@@ -9,7 +9,7 @@
 
 Name:           bcc
 Version:        0.16.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -18,6 +18,9 @@ Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 Patch1:         %{name}-%{version}-tools-tcptracer-fix-alignement-in-tcp_ipv6_event_t.patch
+Patch2:         %{name}-%{version}-sync-with-libbpf-repo.patch
+Patch3:         %{name}-%{version}-slabratetop-Add-memcg_cache_params-struct-def.patch
+Patch4:         %{name}-%{version}-tools-include-kasan-header-in-slabtoprate.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -215,6 +218,10 @@ done
 
 
 %changelog
+* Mon Feb 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.16.0-3
+- Fix slabratetop header issues
+- Rebuild with latest libbpf
+
 * Fri Jan 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.16.0-2
 - Build with libbpf package
 - spec file cleanups
