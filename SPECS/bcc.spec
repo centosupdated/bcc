@@ -8,8 +8,8 @@
 %endif
 
 Name:           bcc
-Version:        0.16.0
-Release:        3%{?dist}
+Version:        0.19.0
+Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -17,10 +17,7 @@ URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
 #Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
-Patch1:         %{name}-%{version}-tools-tcptracer-fix-alignement-in-tcp_ipv6_event_t.patch
-Patch2:         %{name}-%{version}-sync-with-libbpf-repo.patch
-Patch3:         %{name}-%{version}-slabratetop-Add-memcg_cache_params-struct-def.patch
-Patch4:         %{name}-%{version}-tools-include-kasan-header-in-slabtoprate.patch
+Patch1:         %{name}-%{version}-Fix-BPF-src_file-foo.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -100,7 +97,8 @@ Standalone tool to run BCC tracers written in Lua
 Summary:        Command line tools for BPF Compiler Collection (BCC)
 Requires:       python3-%{name} = %{version}-%{release}
 Requires:       python3-netaddr
-Requires:       kernel-devel
+Requires:       tar
+Recommends:     kernel-devel
 
 %description tools
 Command line tools for BPF Compiler Collection (BCC)
@@ -160,14 +158,12 @@ done
 %license LICENSE.txt
 %{_libdir}/lib%{name}.so.*
 %{_libdir}/libbcc_bpf.so.*
-%{_libdir}/libbcc-no-libbpf.so.*
 
 %files devel
 %exclude %{_libdir}/lib%{name}*.a
 %exclude %{_libdir}/lib%{name}*.la
 %{_libdir}/lib%{name}.so
 %{_libdir}/libbcc_bpf.so
-%{_libdir}/libbcc-no-libbpf.so
 %{_libdir}/pkgconfig/lib%{name}.pc
 %{_includedir}/%{name}/
 
@@ -218,9 +214,12 @@ done
 
 
 %changelog
-* Mon Feb 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.16.0-3
-- Fix slabratetop header issues
-- Rebuild with latest libbpf
+* Fri Apr 30 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-2
+- Fix BPF src_file.
+
+* Tue Apr 27 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-1
+- Rebased to version 0.19.0
+- Remove hard dependency on kernel-devel
 
 * Fri Jan 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.16.0-2
 - Build with libbpf package
