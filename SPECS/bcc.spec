@@ -9,7 +9,7 @@
 
 Name:           bcc
 Version:        0.19.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -214,6 +214,9 @@ done
 
 
 %changelog
+* Wed Jun 09 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-3
+- Rebuild on LLVM 12
+
 * Fri Apr 30 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-2
 - Fix BPF src_file.
 
