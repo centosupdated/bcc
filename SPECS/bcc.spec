@@ -9,7 +9,7 @@
 
 Name:           bcc
 Version:        0.19.0
-Release:        3%{?dist}
+Release:        3%{?dist}.0.1
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
