@@ -9,15 +9,14 @@
 
 Name:           bcc
 Version:        0.19.0
-Release:        3%{?dist}.0.1
+Release:        4%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
-# Upstream now provides a release with the git submodule embedded in it
-Source0:        %{url}/releases/download/v%{version}/%{name}-src-with-submodule.tar.gz
-#Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 Patch1:         %{name}-%{version}-Fix-BPF-src_file-foo.patch
+Patch2:         %{name}-%{version}-Define-missing-BPF_-macros.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -40,8 +39,10 @@ BuildRequires:  pkgconfig(luajit)
 %endif
 BuildRequires:  libbpf-devel >= 0.0.9, libbpf-static >= 0.0.9
 
-Requires:       %{name}-tools = %{version}-%{release}
 Requires:       libbpf >= 0.0.9
+Requires:       tar
+Recommends:     kernel-devel
+Recommends:     %{name}-tools = %{version}-%{release}
 
 %description
 BCC is a toolkit for creating efficient kernel tracing and manipulation
@@ -97,14 +98,12 @@ Standalone tool to run BCC tracers written in Lua
 Summary:        Command line tools for BPF Compiler Collection (BCC)
 Requires:       python3-%{name} = %{version}-%{release}
 Requires:       python3-netaddr
-Requires:       tar
-Recommends:     kernel-devel
 
 %description tools
 Command line tools for BPF Compiler Collection (BCC)
 
 %prep
-%autosetup -p1 -n %{name}
+%autosetup -p1
 
 %build
 %cmake . \
@@ -214,6 +213,10 @@ done
 
 
 %changelog
+* Fri Jul 02 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-4
+- Build bcc from standard sources
+- Don't require bcc-tools by default
+
 * Wed Jun 09 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-3
 - Rebuild on LLVM 12
 
