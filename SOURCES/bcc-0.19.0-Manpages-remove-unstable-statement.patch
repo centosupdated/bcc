@@ -1,4 +1,4 @@
-From c42e75d3a80e9fcee66a27edf256452451a3a9b1 Mon Sep 17 00:00:00 2001
+From f4e66f50d1af5b5dd0dc1dbb261f911514c465ed Mon Sep 17 00:00:00 2001
 From: Jerome Marchand <jmarchan@redhat.com>
 Date: Tue, 6 Aug 2019 14:44:33 +0200
 Subject: [PATCH] Manpages: remove unstable statement
@@ -53,6 +53,7 @@ enough.
  man/man8/memleak.8        | 2 --
  man/man8/mountsnoop.8     | 2 --
  man/man8/mysqld_qslower.8 | 2 --
+ man/man8/netqtop.8        | 2 --
  man/man8/nfsdist.8        | 2 --
  man/man8/nfsslower.8      | 2 --
  man/man8/offcputime.8     | 2 --
@@ -61,6 +62,7 @@ enough.
  man/man8/opensnoop.8      | 2 --
  man/man8/pidpersec.8      | 2 --
  man/man8/profile.8        | 2 --
+ man/man8/readahead.8      | 2 --
  man/man8/reset-trace.8    | 2 --
  man/man8/runqlat.8        | 2 --
  man/man8/runqlen.8        | 2 --
@@ -74,6 +76,7 @@ enough.
  man/man8/sslsniff.8       | 2 --
  man/man8/stackcount.8     | 2 --
  man/man8/statsnoop.8      | 2 --
+ man/man8/swapin.8         | 2 --
  man/man8/syncsnoop.8      | 2 --
  man/man8/syscount.8       | 2 --
  man/man8/tcpaccept.8      | 2 --
@@ -82,10 +85,13 @@ enough.
  man/man8/tcpdrop.8        | 2 --
  man/man8/tcplife.8        | 2 --
  man/man8/tcpretrans.8     | 2 --
+ man/man8/tcprtt.8         | 2 --
  man/man8/tcpstates.8      | 2 --
  man/man8/tcpsubnet.8      | 2 --
+ man/man8/tcpsynbl.8       | 2 --
  man/man8/tcptop.8         | 2 --
  man/man8/tcptracer.8      | 2 --
+ man/man8/threadsnoop.8    | 2 --
  man/man8/tplist.8         | 2 --
  man/man8/trace.8          | 2 --
  man/man8/ttysnoop.8       | 2 --
@@ -97,12 +103,13 @@ enough.
  man/man8/uthreads.8       | 2 --
  man/man8/vfscount.8       | 2 --
  man/man8/vfsstat.8        | 2 --
+ man/man8/virtiostat.8     | 2 --
  man/man8/wakeuptime.8     | 2 --
  man/man8/xfsdist.8        | 2 --
  man/man8/xfsslower.8      | 2 --
  man/man8/zfsdist.8        | 2 --
  man/man8/zfsslower.8      | 2 --
- 96 files changed, 194 deletions(-)
+ 103 files changed, 208 deletions(-)
 
 diff --git a/man/man8/argdist.8 b/man/man8/argdist.8
 index 4116cd4d..aa128d2d 100644
@@ -143,10 +150,10 @@ index f8fa1850..05ed95a7 100644
  Pavel Dubovitsky
  .SH SEE ALSO
 diff --git a/man/man8/biolatency.8 b/man/man8/biolatency.8
-index fe4da6b2..6ffa3429 100644
+index c303eec0..895deb31 100644
 --- a/man/man8/biolatency.8
 +++ b/man/man8/biolatency.8
-@@ -91,8 +91,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -98,8 +98,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -709,6 +716,18 @@ index 5753079a..7daf074b 100644
  .SH AUTHOR
  Brendan Gregg
  .SH SEE ALSO
+diff --git a/man/man8/netqtop.8 b/man/man8/netqtop.8
+index bfa34d11..8750782b 100644
+--- a/man/man8/netqtop.8
++++ b/man/man8/netqtop.8
+@@ -50,7 +50,5 @@ Also look in the bcc distribution for a netqtop_example.txt file containing
+ example usage, output and commentary for this tool.
+ .SH OS 
+ Linux
+-.SH STABILITY
+-Unstable - in development
+ .SH AUTHOR
+ Yolandajn
 diff --git a/man/man8/nfsdist.8 b/man/man8/nfsdist.8
 index c72cfaa6..34532c18 100644
 --- a/man/man8/nfsdist.8
@@ -812,6 +831,19 @@ index 30871afe..8523a731 100644
 -Unstable - in development.
  .SH AUTHOR
  Brendan Gregg
+ .SH SEE ALSO
+diff --git a/man/man8/readahead.8 b/man/man8/readahead.8
+index a2a10914..da8e4fe4 100644
+--- a/man/man8/readahead.8
++++ b/man/man8/readahead.8
+@@ -51,8 +51,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Suchakra Sharma
  .SH SEE ALSO
 diff --git a/man/man8/reset-trace.8 b/man/man8/reset-trace.8
 index e96d4790..90f525e0 100644
@@ -975,6 +1007,19 @@ index c0555043..d1560b3c 100644
  .SH AUTHOR
  Brendan Gregg
  .SH SEE ALSO
+diff --git a/man/man8/swapin.8 b/man/man8/swapin.8
+index c5ef1ffc..89600460 100644
+--- a/man/man8/swapin.8
++++ b/man/man8/swapin.8
+@@ -50,8 +50,6 @@ Also look in the bcc distribution for a companion _examples.txt file
+ containing example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Brendan Gregg
+ .SH SEE ALSO
 diff --git a/man/man8/syncsnoop.8 b/man/man8/syncsnoop.8
 index 8543f213..cd7b0629 100644
 --- a/man/man8/syncsnoop.8
@@ -1015,10 +1060,10 @@ index 603a5ca4..4e7dfc9e 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcpconnect.8 b/man/man8/tcpconnect.8
-index c96058b0..843aaa9c 100644
+index 55105709..7c1740a4 100644
 --- a/man/man8/tcpconnect.8
 +++ b/man/man8/tcpconnect.8
-@@ -125,8 +125,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -183,8 +183,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1028,10 +1073,10 @@ index c96058b0..843aaa9c 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcpconnlat.8 b/man/man8/tcpconnlat.8
-index 996c21bb..7af1c57b 100644
+index 9c810071..236f0fb0 100644
 --- a/man/man8/tcpconnlat.8
 +++ b/man/man8/tcpconnlat.8
-@@ -101,8 +101,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -111,8 +111,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1079,6 +1124,19 @@ index 0ac82afa..04226dc6 100644
  .SH AUTHOR
  Brendan Gregg
  .SH SEE ALSO
+diff --git a/man/man8/tcprtt.8 b/man/man8/tcprtt.8
+index 729a1abb..e934102a 100644
+--- a/man/man8/tcprtt.8
++++ b/man/man8/tcprtt.8
+@@ -78,8 +78,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ zhenwei pi
+ .SH SEE ALSO
 diff --git a/man/man8/tcpstates.8 b/man/man8/tcpstates.8
 index 26c7a8a1..d93c198d 100644
 --- a/man/man8/tcpstates.8
@@ -1105,6 +1163,19 @@ index 525b8082..daf41583 100644
  .SH AUTHOR
  Rodrigo Manyari
  .SH INSPIRATION
+diff --git a/man/man8/tcpsynbl.8 b/man/man8/tcpsynbl.8
+index 4dd38c8a..93c353b1 100644
+--- a/man/man8/tcpsynbl.8
++++ b/man/man8/tcpsynbl.8
+@@ -51,8 +51,6 @@ Also look in the bcc distribution for a companion _examples.txt file
+ containing example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Brendan Gregg
+ .SH SEE ALSO
 diff --git a/man/man8/tcptop.8 b/man/man8/tcptop.8
 index e636f456..633b0c93 100644
 --- a/man/man8/tcptop.8
@@ -1130,6 +1201,19 @@ index d2346c77..893604d6 100644
 -Unstable - in development.
  .SH AUTHOR
  Iago López Galeiras
+ .SH SEE ALSO
+diff --git a/man/man8/threadsnoop.8 b/man/man8/threadsnoop.8
+index 3c655f24..007281ad 100644
+--- a/man/man8/threadsnoop.8
++++ b/man/man8/threadsnoop.8
+@@ -52,8 +52,6 @@ Also look in the bcc distribution for a companion _examples.txt file
+ containing example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tplist.8 b/man/man8/tplist.8
 index da5edf37..f7e459da 100644
@@ -1272,6 +1356,19 @@ index 929e6b63..f439857e 100644
  .SH AUTHOR
  Brendan Gregg
  .SH SEE ALSO
+diff --git a/man/man8/virtiostat.8 b/man/man8/virtiostat.8
+index 8578f8d3..ac312c56 100644
+--- a/man/man8/virtiostat.8
++++ b/man/man8/virtiostat.8
+@@ -58,8 +58,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ zhenwei pi
+ .SH SEE ALSO
 diff --git a/man/man8/wakeuptime.8 b/man/man8/wakeuptime.8
 index 8630ae4a..3c7cf80a 100644
 --- a/man/man8/wakeuptime.8
@@ -1338,5 +1435,5 @@ index d1e2f9c1..31d382f6 100644
  Brendan Gregg
  .SH SEE ALSO
 -- 
-2.25.4
+2.30.2
 
