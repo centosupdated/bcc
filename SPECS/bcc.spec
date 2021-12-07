@@ -27,7 +27,7 @@
 
 Name:           bcc
 Version:        0.20.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -36,6 +36,12 @@ Patch0:         %{name}-%{version}-libbpf-tool-don-t-ignore-LDFLAGS.patch
 Patch1:         %{name}-%{version}-libbpf-tools-readahead-don-t-mark-struct-hist-as-sta.patch
 Patch2:         %{name}-%{version}-Define-KERNEL_VERSION.patch
 Patch3:         %{name}-%{version}-Revert-libbpf-tools-remove-unecessary-custom-NULL-de.patch
+Patch4:         %{name}-%{version}-sync-with-latest-libbpf-repo-3529.patch
+Patch5:         %{name}-%{version}-threadsnoop-look-for-pthread_create-in-libc-too.patch
+Patch6:         %{name}-%{version}-Update-cpudist.py.patch
+Patch7:         %{name}-%{version}-tools-readahead-compatible-with-kernel-version-5.10-.patch
+Patch8:         %{name}-%{version}-Fix-mdflush-on-RHEL9.patch
+Patch9:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -217,6 +223,23 @@ install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
 %dir %{_datadir}/%{name}
 %{_datadir}/%{name}/tools/
 %{_datadir}/%{name}/introspection/
+%if 0%{?rhel} > 0
+# inject relies on BPF_KPROBE_OVERRIDE which is not set on RHEL
+%exclude %{_datadir}/%{name}/tools/inject
+%exclude %{_datadir}/%{name}/tools/doc/inject_example.txt
+%exclude %{_mandir}/man8/bcc-inject.8.gz
+# Neither btrfs nor zfs are available on RHEL
+%exclude %{_datadir}/%{name}/tools/btrfs*
+%exclude %{_datadir}/%{name}/tools/doc/btrfs*
+%exclude %{_mandir}/man8/bcc-btrfs*
+%exclude %{_datadir}/%{name}/tools/zfs*
+%exclude %{_datadir}/%{name}/tools/doc/zfs*
+%exclude %{_mandir}/man8/bcc-zfs*
+# criticalstat relies on CONFIG_PREEMPTIRQ_EVENTS which is disabled on RHEL
+%exclude %{_datadir}/%{name}/tools/criticalstat
+%exclude %{_datadir}/%{name}/tools/doc/criticalstat_example.txt
+%exclude %{_mandir}/man8/bcc-criticalstat.8.gz
+%endif
 %{_mandir}/man8/*
 
 %if %{with lua}
@@ -230,6 +253,12 @@ install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
 %endif
 
 %changelog
+* Thu Oct 14 2021 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-7
+- Sync with latest libbpf (fixes BPF_F_BROADCAST breakages of rhbz#1992430)
+- Fix cpudist, mdflush, readahead and threadsnoop (rhbz#1992430)
+- Handle the renaming of task_struct_>state field
+- Drop tools that relies on features disabled on RHEL
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.20.0-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
