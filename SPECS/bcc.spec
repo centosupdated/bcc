@@ -27,7 +27,7 @@
 
 Name:           bcc
 Version:        0.20.0
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -42,6 +42,8 @@ Patch6:         %{name}-%{version}-Update-cpudist.py.patch
 Patch7:         %{name}-%{version}-tools-readahead-compatible-with-kernel-version-5.10-.patch
 Patch8:         %{name}-%{version}-Fix-mdflush-on-RHEL9.patch
 Patch9:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
+Patch10:        %{name}-%{version}-Fix-a-llvm-compilation-error.patch
+Patch11:        %{name}-%{version}-Remove-APInt-APSInt-toString-std-string-variants.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -253,6 +255,9 @@ install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
 %endif
 
 %changelog
+* Mon Nov 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-8
+- Rebuild for LLVM 13
+
 * Thu Oct 14 2021 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-7
 - Sync with latest libbpf (fixes BPF_F_BROADCAST breakages of rhbz#1992430)
 - Fix cpudist, mdflush, readahead and threadsnoop (rhbz#1992430)
