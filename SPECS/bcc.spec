@@ -27,7 +27,7 @@
 
 Name:           bcc
 Version:        0.20.0
-Release:        8%{?dist}
+Release:        10%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -44,6 +44,9 @@ Patch8:         %{name}-%{version}-Fix-mdflush-on-RHEL9.patch
 Patch9:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
 Patch10:        %{name}-%{version}-Fix-a-llvm-compilation-error.patch
 Patch11:        %{name}-%{version}-Remove-APInt-APSInt-toString-std-string-variants.patch
+Patch12:        %{name}-%{version}-tools-Fix-BCC-bio-tools-with-recent-kernel-change.patch
+Patch13:        %{name}-%{version}-biolatpcts-Build-fixes-on-recent-kernels.patch
+Patch14:        %{name}-%{version}-tools-include-blk-mq.h-in-bio-tools.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -105,7 +108,6 @@ Examples for BPF Compiler Collection (BCC)
 Summary:        Python3 bindings for BPF Compiler Collection (BCC)
 Requires:       %{name} = %{version}-%{release}
 BuildArch:      noarch
-%{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{name}
 Python3 bindings for BPF Compiler Collection (BCC)
@@ -255,6 +257,12 @@ install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
 %endif
 
 %changelog
+* Fri Feb 25 2022 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-10
+- Remove deprecated python_provides macro (needed for gating)
+
+* Thu Feb 24 2022 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-9
+- Fix bio tools (rhbz#2039595)
+
 * Mon Nov 22 2021 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-8
 - Rebuild for LLVM 13
 
