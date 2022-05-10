@@ -9,7 +9,7 @@
 
 Name:           bcc
 Version:        0.19.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
@@ -17,6 +17,10 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 Patch1:         %{name}-%{version}-Fix-BPF-src_file-foo.patch
 Patch2:         %{name}-%{version}-Define-missing-BPF_-macros.patch
+Patch3:         %{name}-%{version}-fix-llvm-compilation-errors.patch
+Patch4:         %{name}-%{version}-Fix-a-llvm-compilation-error.patch
+Patch5:         %{name}-%{version}-Remove-APInt-APSInt-toString-std-string-variants.patch
+Patch6:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -213,6 +217,10 @@ done
 
 
 %changelog
+* Tue Nov 23 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-5
+- Handle the renaming of task_struct_>state field
+- Rebuild for LLVM 13
+
 * Fri Jul 02 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-4
 - Build bcc from standard sources
 - Don't require bcc-tools by default
