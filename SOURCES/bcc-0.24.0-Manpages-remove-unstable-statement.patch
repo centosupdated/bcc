@@ -1,4 +1,4 @@
-From f4e66f50d1af5b5dd0dc1dbb261f911514c465ed Mon Sep 17 00:00:00 2001
+From 6362a8e023cb53a523ab5a3d11bddcdbe05229fc Mon Sep 17 00:00:00 2001
 From: Jerome Marchand <jmarchan@redhat.com>
 Date: Tue, 6 Aug 2019 14:44:33 +0200
 Subject: [PATCH] Manpages: remove unstable statement
@@ -48,6 +48,7 @@ enough.
  man/man8/inject.8         | 4 ----
  man/man8/killsnoop.8      | 2 --
  man/man8/klockstat.8      | 2 --
+ man/man8/kvmexit.8        | 2 --
  man/man8/llcstat.8        | 2 --
  man/man8/mdflush.8        | 2 --
  man/man8/memleak.8        | 2 --
@@ -109,13 +110,13 @@ enough.
  man/man8/xfsslower.8      | 2 --
  man/man8/zfsdist.8        | 2 --
  man/man8/zfsslower.8      | 2 --
- 103 files changed, 208 deletions(-)
+ 104 files changed, 210 deletions(-)
 
 diff --git a/man/man8/argdist.8 b/man/man8/argdist.8
-index 4116cd4d..aa128d2d 100644
+index 3033571b..91f13a33 100644
 --- a/man/man8/argdist.8
 +++ b/man/man8/argdist.8
-@@ -188,7 +188,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -191,7 +191,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -150,10 +151,10 @@ index f8fa1850..05ed95a7 100644
  Pavel Dubovitsky
  .SH SEE ALSO
 diff --git a/man/man8/biolatency.8 b/man/man8/biolatency.8
-index c303eec0..895deb31 100644
+index c13f6c8a..6beef490 100644
 --- a/man/man8/biolatency.8
 +++ b/man/man8/biolatency.8
-@@ -98,8 +98,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -105,8 +105,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -316,7 +317,7 @@ index a2933d7a..c1339579 100644
  .SH AUTHOR
  Wenbo Zhang
 diff --git a/man/man8/cpudist.8 b/man/man8/cpudist.8
-index 6ee1f3bf..979f0451 100644
+index b5179102..a7825d64 100644
 --- a/man/man8/cpudist.8
 +++ b/man/man8/cpudist.8
 @@ -99,8 +99,6 @@ Also look in the bcc distribution for a companion _example.txt file containing
@@ -342,10 +343,10 @@ index 674be499..107ff67b 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/criticalstat.8 b/man/man8/criticalstat.8
-index cdd5e8ed..8f918707 100644
+index 6b1c1110..6df592a3 100644
 --- a/man/man8/criticalstat.8
 +++ b/man/man8/criticalstat.8
-@@ -65,8 +65,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -66,8 +66,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -407,10 +408,10 @@ index e2bc4dc8..0501460f 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/deadlock.8 b/man/man8/deadlock.8
-index 0be3f4ab..7300446a 100644
+index 3e7744ce..9f0f7de0 100644
 --- a/man/man8/deadlock.8
 +++ b/man/man8/deadlock.8
-@@ -136,7 +136,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -144,7 +144,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -548,10 +549,10 @@ index 16ce4fc0..1c7b71c1 100644
  Brendan Gregg, Sasha Goldshtein
  .SH SEE ALSO
 diff --git a/man/man8/funcinterval.8 b/man/man8/funcinterval.8
-index 89a4a7b4..c9e1f31a 100755
+index 8a603998..39be3377 100755
 --- a/man/man8/funcinterval.8
 +++ b/man/man8/funcinterval.8
-@@ -106,8 +106,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -114,8 +114,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -561,10 +562,10 @@ index 89a4a7b4..c9e1f31a 100755
  Edward Wu
  .SH SEE ALSO
 diff --git a/man/man8/funclatency.8 b/man/man8/funclatency.8
-index b82626cf..3c8e248e 100644
+index 3eef805b..22496d18 100644
 --- a/man/man8/funclatency.8
 +++ b/man/man8/funclatency.8
-@@ -127,8 +127,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -130,8 +130,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -600,17 +601,17 @@ index a9d18e07..876f3983 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/hardirqs.8 b/man/man8/hardirqs.8
-index 8e7237a9..9e6975c9 100644
+index 12ae6be5..1b38779a 100644
 --- a/man/man8/hardirqs.8
 +++ b/man/man8/hardirqs.8
-@@ -87,8 +87,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -88,8 +88,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Brendan Gregg
+ Brendan Gregg, Hengqi Chen
  .SH SEE ALSO
 diff --git a/man/man8/inject.8 b/man/man8/inject.8
 index 2ab80dbb..85b36b6e 100644
@@ -652,6 +653,18 @@ index 0a3167d1..57f9db18 100644
  .SH CREDITS
  This tool is based on work of David Valin <dvalin@redhat.com> and his script.
  .SH AUTHOR
+diff --git a/man/man8/kvmexit.8 b/man/man8/kvmexit.8
+index c0cb4c98..0b56cecc 100644
+--- a/man/man8/kvmexit.8
++++ b/man/man8/kvmexit.8
+@@ -109,7 +109,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Fei Li <lifei.shirley@bytedance.com>
 diff --git a/man/man8/llcstat.8 b/man/man8/llcstat.8
 index 36dbed7d..2b554c46 100644
 --- a/man/man8/llcstat.8
@@ -884,10 +897,10 @@ index b36a5a18..c2f0ffb4 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/runqslower.8 b/man/man8/runqslower.8
-index f8b5f008..c72389d7 100644
+index 55ea5bd9..dbbec5ae 100644
 --- a/man/man8/runqslower.8
 +++ b/man/man8/runqslower.8
-@@ -81,8 +81,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -84,8 +84,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -969,10 +982,10 @@ index ffad57c5..df80437f 100644
  Jiri Olsa
  .SH SEE ALSO
 diff --git a/man/man8/sslsniff.8 b/man/man8/sslsniff.8
-index 7b945b00..b23f4c68 100644
+index df81664b..1d2749fa 100644
 --- a/man/man8/sslsniff.8
 +++ b/man/man8/sslsniff.8
-@@ -43,8 +43,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -86,8 +86,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1047,10 +1060,10 @@ index d13793be..88343e14 100644
  Sasha Goldshtein
  .SH SEE ALSO
 diff --git a/man/man8/tcpaccept.8 b/man/man8/tcpaccept.8
-index 603a5ca4..4e7dfc9e 100644
+index 05b79693..6dd35301 100644
 --- a/man/man8/tcpaccept.8
 +++ b/man/man8/tcpaccept.8
-@@ -104,8 +104,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -118,8 +118,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1060,10 +1073,10 @@ index 603a5ca4..4e7dfc9e 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcpconnect.8 b/man/man8/tcpconnect.8
-index 55105709..7c1740a4 100644
+index 0ea84686..04952d74 100644
 --- a/man/man8/tcpconnect.8
 +++ b/man/man8/tcpconnect.8
-@@ -183,8 +183,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -197,8 +197,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1073,10 +1086,10 @@ index 55105709..7c1740a4 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcpconnlat.8 b/man/man8/tcpconnlat.8
-index 9c810071..236f0fb0 100644
+index 84762b45..3771baa7 100644
 --- a/man/man8/tcpconnlat.8
 +++ b/man/man8/tcpconnlat.8
-@@ -111,8 +111,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -125,8 +125,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1086,35 +1099,9 @@ index 9c810071..236f0fb0 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcpdrop.8 b/man/man8/tcpdrop.8
-index 12806472..a2e2860c 100644
+index c9b777b3..82e400eb 100644
 --- a/man/man8/tcpdrop.8
 +++ b/man/man8/tcpdrop.8
-@@ -65,8 +65,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
- example usage, output, and commentary for this tool.
- .SH OS
- Linux
--.SH STABILITY
--Unstable - in development.
- .SH AUTHOR
- Brendan Gregg
- .SH SEE ALSO
-diff --git a/man/man8/tcplife.8 b/man/man8/tcplife.8
-index a2419c61..a2a2550c 100644
---- a/man/man8/tcplife.8
-+++ b/man/man8/tcplife.8
-@@ -122,8 +122,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
- example usage, output, and commentary for this tool.
- .SH OS
- Linux
--.SH STABILITY
--Unstable - in development.
- .SH AUTHOR
- Brendan Gregg
- .SH SEE ALSO
-diff --git a/man/man8/tcpretrans.8 b/man/man8/tcpretrans.8
-index 0ac82afa..04226dc6 100644
---- a/man/man8/tcpretrans.8
-+++ b/man/man8/tcpretrans.8
 @@ -83,8 +83,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
@@ -1124,11 +1111,37 @@ index 0ac82afa..04226dc6 100644
  .SH AUTHOR
  Brendan Gregg
  .SH SEE ALSO
+diff --git a/man/man8/tcplife.8 b/man/man8/tcplife.8
+index 5fb4c283..cc76d870 100644
+--- a/man/man8/tcplife.8
++++ b/man/man8/tcplife.8
+@@ -136,8 +136,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Brendan Gregg
+ .SH SEE ALSO
+diff --git a/man/man8/tcpretrans.8 b/man/man8/tcpretrans.8
+index 0b643d11..aebdab73 100644
+--- a/man/man8/tcpretrans.8
++++ b/man/man8/tcpretrans.8
+@@ -103,8 +103,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Brendan Gregg
+ .SH SEE ALSO
 diff --git a/man/man8/tcprtt.8 b/man/man8/tcprtt.8
-index 729a1abb..e934102a 100644
+index 1ed32d6e..4ccf88e0 100644
 --- a/man/man8/tcprtt.8
 +++ b/man/man8/tcprtt.8
-@@ -78,8 +78,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -95,8 +95,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1138,10 +1151,10 @@ index 729a1abb..e934102a 100644
  zhenwei pi
  .SH SEE ALSO
 diff --git a/man/man8/tcpstates.8 b/man/man8/tcpstates.8
-index 26c7a8a1..d93c198d 100644
+index 57c40a83..1d6b8a29 100644
 --- a/man/man8/tcpstates.8
 +++ b/man/man8/tcpstates.8
-@@ -123,8 +123,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -137,8 +137,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1164,10 +1177,10 @@ index 525b8082..daf41583 100644
  Rodrigo Manyari
  .SH INSPIRATION
 diff --git a/man/man8/tcpsynbl.8 b/man/man8/tcpsynbl.8
-index 4dd38c8a..93c353b1 100644
+index 8557af2b..c03c5460 100644
 --- a/man/man8/tcpsynbl.8
 +++ b/man/man8/tcpsynbl.8
-@@ -51,8 +51,6 @@ Also look in the bcc distribution for a companion _examples.txt file
+@@ -69,8 +69,6 @@ Also look in the bcc distribution for a companion _examples.txt file
  containing example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1177,10 +1190,10 @@ index 4dd38c8a..93c353b1 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcptop.8 b/man/man8/tcptop.8
-index e636f456..633b0c93 100644
+index f4f1c3d7..013cb3d9 100644
 --- a/man/man8/tcptop.8
 +++ b/man/man8/tcptop.8
-@@ -113,8 +113,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -127,8 +127,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1190,10 +1203,10 @@ index e636f456..633b0c93 100644
  Brendan Gregg
  .SH INSPIRATION
 diff --git a/man/man8/tcptracer.8 b/man/man8/tcptracer.8
-index d2346c77..893604d6 100644
+index 59240f4b..331efe9a 100644
 --- a/man/man8/tcptracer.8
 +++ b/man/man8/tcptracer.8
-@@ -99,8 +99,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -113,8 +113,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1228,10 +1241,10 @@ index da5edf37..f7e459da 100644
  .SH AUTHOR
  Sasha Goldshtein
 diff --git a/man/man8/trace.8 b/man/man8/trace.8
-index e4f06fc7..7b68d833 100644
+index acfff58f..17aa20bc 100644
 --- a/man/man8/trace.8
 +++ b/man/man8/trace.8
-@@ -210,7 +210,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -216,7 +216,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1240,10 +1253,10 @@ index e4f06fc7..7b68d833 100644
  .SH AUTHOR
  Sasha Goldshtein
 diff --git a/man/man8/ttysnoop.8 b/man/man8/ttysnoop.8
-index 9f37aaa9..36eb75d1 100644
+index e2ec037f..e20feb01 100644
 --- a/man/man8/ttysnoop.8
 +++ b/man/man8/ttysnoop.8
-@@ -52,8 +52,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -58,8 +58,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1435,5 +1448,5 @@ index d1e2f9c1..31d382f6 100644
  Brendan Gregg
  .SH SEE ALSO
 -- 
-2.30.2
+2.35.3
 
