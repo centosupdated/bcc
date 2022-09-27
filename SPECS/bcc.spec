@@ -8,19 +8,15 @@
 %endif
 
 Name:           bcc
-Version:        0.19.0
-Release:        5%{?dist}
+Version:        0.24.0
+Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
-Patch1:         %{name}-%{version}-Fix-BPF-src_file-foo.patch
-Patch2:         %{name}-%{version}-Define-missing-BPF_-macros.patch
-Patch3:         %{name}-%{version}-fix-llvm-compilation-errors.patch
-Patch4:         %{name}-%{version}-Fix-a-llvm-compilation-error.patch
-Patch5:         %{name}-%{version}-Remove-APInt-APSInt-toString-std-string-variants.patch
-Patch6:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
+Patch1:         %{name}-%{version}-RHEL-libbpf-version-fixes.patch
+Patch2:         %{name}-%{version}-libbpf-Allow-kernel_struct_has_field-to-reach-field-.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -41,9 +37,9 @@ BuildRequires:  ncurses-devel
 %if %{with lua}
 BuildRequires:  pkgconfig(luajit)
 %endif
-BuildRequires:  libbpf-devel >= 0.0.9, libbpf-static >= 0.0.9
+BuildRequires:  libbpf-devel >= 0.5.0, libbpf-static >= 0.5.0
 
-Requires:       libbpf >= 0.0.9
+Requires:       libbpf >= 0.5.0
 Requires:       tar
 Recommends:     kernel-devel
 Recommends:     %{name}-tools = %{version}-%{release}
@@ -100,6 +96,7 @@ Standalone tool to run BCC tracers written in Lua
 
 %package tools
 Summary:        Command line tools for BPF Compiler Collection (BCC)
+Requires:       bcc = %{version}-%{release}
 Requires:       python3-%{name} = %{version}-%{release}
 Requires:       python3-netaddr
 
@@ -217,6 +214,16 @@ done
 
 
 %changelog
+* Thu Jun 23 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.0-2
+- Rebuild on libbpf 0.5.0
+
+* Thu Jun 09 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.0-1
+- Rebase to bcc-0.24.0
+- Rebuild on LLVM 14
+
+* Mon Dec 06 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-6
+- Add excplicit requirement in bcc-tools for rpmdiff
+
 * Tue Nov 23 2021 Jerome Marchand <jmarchan@redhat.com> - 0.19.0-5
 - Handle the renaming of task_struct_>state field
 - Rebuild for LLVM 13
