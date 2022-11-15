@@ -1,7 +1,7 @@
-From ee81072e75bcc796b1154c315e2eb0371928a922 Mon Sep 17 00:00:00 2001
+From 1eafb1f5aa0d3a9f60f89aad0ea55ae93899baff Mon Sep 17 00:00:00 2001
 From: Jerome Marchand <jmarchan@redhat.com>
 Date: Wed, 23 Feb 2022 16:04:30 +0100
-Subject: [PATCH] tools: include blk-mq.h in bio tools
+Subject: [PATCH 3/3] tools: include blk-mq.h in bio tools
 
 Kernel commit 24b83deb29b ("block: move struct request to blk-mq.h")
 has moved struct request  from blkdev.h to blk-mq.h. It results in

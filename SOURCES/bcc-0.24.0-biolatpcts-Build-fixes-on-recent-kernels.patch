@@ -1,7 +1,7 @@
-From 11614bcacdecd4d1f7015bb0f0311bb709207991 Mon Sep 17 00:00:00 2001
+From 2ada4cee035c4d07391faa870a5df1874d657b65 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Thu, 27 Jan 2022 06:25:31 -1000
-Subject: [PATCH] biolatpcts: Build fixes on recent kernels
+Subject: [PATCH 2/3] biolatpcts: Build fixes on recent kernels
 
 * `struct request` definition recently moved from blkdev.h to blk-mq.h
   breaking both tools/biolatpcts and examples/tracing/biolatpcts. Fix them

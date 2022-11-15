@@ -22,31 +22,23 @@
 %global with_llvm_shared 1
 %endif
 
-# Force out of source build
-%undefine __cmake_in_source_build
 
 Name:           bcc
-Version:        0.20.0
-Release:        10%{?dist}
+Version:        0.24.0
+Release:        4%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         %{name}-%{version}-libbpf-tool-don-t-ignore-LDFLAGS.patch
-Patch1:         %{name}-%{version}-libbpf-tools-readahead-don-t-mark-struct-hist-as-sta.patch
-Patch2:         %{name}-%{version}-Define-KERNEL_VERSION.patch
-Patch3:         %{name}-%{version}-Revert-libbpf-tools-remove-unecessary-custom-NULL-de.patch
-Patch4:         %{name}-%{version}-sync-with-latest-libbpf-repo-3529.patch
-Patch5:         %{name}-%{version}-threadsnoop-look-for-pthread_create-in-libc-too.patch
-Patch6:         %{name}-%{version}-Update-cpudist.py.patch
-Patch7:         %{name}-%{version}-tools-readahead-compatible-with-kernel-version-5.10-.patch
-Patch8:         %{name}-%{version}-Fix-mdflush-on-RHEL9.patch
-Patch9:         %{name}-%{version}-Handle-renaming-of-task_struct_-state-field-on-RHEL-.patch
-Patch10:        %{name}-%{version}-Fix-a-llvm-compilation-error.patch
-Patch11:        %{name}-%{version}-Remove-APInt-APSInt-toString-std-string-variants.patch
-Patch12:        %{name}-%{version}-tools-Fix-BCC-bio-tools-with-recent-kernel-change.patch
-Patch13:        %{name}-%{version}-biolatpcts-Build-fixes-on-recent-kernels.patch
-Patch14:        %{name}-%{version}-tools-include-blk-mq.h-in-bio-tools.patch
+Patch0:         %{name}-%{version}-libbpf-tools-Allow-to-use-different-cflags-for-bpf-t.patch
+Patch1:         %{name}-%{version}-biolatpcts-Build-fixes-on-recent-kernels.patch
+Patch2:         %{name}-%{version}-tools-include-blk-mq.h-in-bio-tools.patch
+Patch3:         %{name}-%{version}-C9S-libpbf-version-fixes.patch
+Patch4:         %{name}-%{version}-Revert-libbpf-1.0-changes.patch
+Patch5:         %{name}-%{version}-C9S-Fix-mdflush.patch
+Patch6:         %{name}-%{version}-biolatency-biolatpcts-biosnoop-biotop-Build-fix-for-.patch
+Patch7:         %{name}-%{version}-libbpf-tools-Fix-dropped-request-rq_disk-for-kernel-.patch
+Patch8:         %{name}-%{version}-tools-mdflush-include-blkdev.h-instead-of-genhd.h.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -58,6 +50,7 @@ BuildRequires:  flex
 BuildRequires:  libxml2-devel
 BuildRequires:  python3-devel
 BuildRequires:  elfutils-libelf-devel
+BuildRequires:  elfutils-debuginfod-client-devel
 BuildRequires:  llvm-devel
 BuildRequires:  clang-devel
 %if %{with llvm_static}
@@ -67,9 +60,9 @@ BuildRequires:  ncurses-devel
 %if %{with lua}
 BuildRequires:  pkgconfig(luajit)
 %endif
-BuildRequires:  libbpf-devel >= 0.0.5-3, libbpf-static >= 0.0.5-3
+BuildRequires:  libbpf-devel >= 0.6.0, libbpf-static >= 0.6.0
 
-Requires:       libbpf >= 0.0.5-3
+Requires:       libbpf >= 0.6.0
 Requires:       tar
 Recommends:     kernel-devel
 
@@ -88,6 +81,7 @@ performance analysis and network traffic control.
 %package devel
 Summary:        Shared library for BPF Compiler Collection (BCC)
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Suggests:       elfutils-debuginfod-client
 
 %description devel
 The %{name}-devel package contains libraries and header files for developing
@@ -135,7 +129,6 @@ Command line tools for BPF Compiler Collection (BCC)
 %if %{with libbpf_tools}
 %package -n libbpf-tools
 Summary:        Command line libbpf tools for BPF Compiler Collection (BCC)
-BuildRequires:  libbpf-devel >= 0.0.5-3, libbpf-static >= 0.0.5-3
 BuildRequires:  bpftool
 
 %description -n libbpf-tools
@@ -147,11 +140,10 @@ Command line libbpf tools for BPF Compiler Collection (BCC)
 
 
 %build
-%cmake . \
-        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-        -DREVISION_LAST=%{version} -DREVISION=%{version} -DPYTHON_CMD=python3 \
-        -DCMAKE_USE_LIBBPF_PACKAGE:BOOL=TRUE \
-        %{?with_llvm_shared:-DENABLE_LLVM_SHARED=1}
+%cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+       -DREVISION_LAST=%{version} -DREVISION=%{version} -DPYTHON_CMD=python3 \
+       -DCMAKE_USE_LIBBPF_PACKAGE:BOOL=TRUE \
+       %{?with_llvm_shared:-DENABLE_LLVM_SHARED=1}
 %cmake_build
 
 # It was discussed and agreed to package libbpf-tools with
@@ -163,7 +155,17 @@ Command line libbpf tools for BPF Compiler Collection (BCC)
 pushd libbpf-tools;
 make BPFTOOL=bpftool LIBBPF_OBJ=%{_libdir}/libbpf.a CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}"
 make DESTDIR=./tmp-install prefix= install
-(cd tmp-install/bin; for file in *; do mv $file bpf-$file; done;)
+(
+    cd tmp-install/bin
+    for file in *; do
+        mv $file bpf-$file
+    done
+    # now fix the broken symlinks
+    for file in `find . -type l`; do
+        dest=$(readlink "$file")
+        ln -s -f bpf-$dest $file
+    done
+)
 popd
 %endif
 
@@ -197,7 +199,10 @@ rm -rf %{buildroot}%{_datadir}/%{name}/tools/old/
 
 %if %{with libbpf_tools}
 mkdir -p %{buildroot}/%{_sbindir}
-install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
+# We cannot use `install` because some of the tools are symlinks and `install`
+# follows those. Since all the tools already have the correct permissions set,
+# we just need to copy them to the right place while preserving those
+cp -a libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}/
 %endif
 
 %ldconfig_scriptlets
@@ -257,6 +262,19 @@ install libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}
 %endif
 
 %changelog
+* Tue Aug 23 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.1-4
+- Fix mdflush tool (rhbz#2108001)
+
+* Fri Jul 01 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.1-3
+- Rebuild for libbpf 0.6.0
+
+* Wed May 18 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.1-2
+- Rebuild (previous build failed with UNKNOWN_KOJI_ERROR)
+
+* Thu Mar 24 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.0-1
+- Rebase to v0.24.0
+- Fix cmake build
+
 * Fri Feb 25 2022 Jerome Marchand <jmarchan@redhat.com> - 0.20.0-10
 - Remove deprecated python_provides macro (needed for gating)
 
