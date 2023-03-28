@@ -1,24 +1,30 @@
-From e9ae2826b8712d491362771233ed6bf21ae1a07a Mon Sep 17 00:00:00 2001
+From 16277e3910c9281d807fc6d3b4ce41c62d7d265e Mon Sep 17 00:00:00 2001
 From: Jerome Marchand <jmarchan@redhat.com>
 Date: Thu, 19 May 2022 16:37:40 +0200
 Subject: [PATCH 3/3] libbpf: Allow kernel_struct_has_field to reach field in
  unnamed struct or union
 
-Some field can belong to unnamed struct or union. In C, they are
-accessed as if their belong directly to the parent struct or union but
-this is not the case for BTF.
+Some fields can belong to unnamed struct or union (e.g. rcu and
+rcu_users fields of task_struct). In C, they are accessed as if their
+belong directly to the parent of the unnamed struct or union but this
+is not the case for BTF.
 
 When looking for a field, kernel_struct_has_field should also look
-reccursively into unnamed structs or unions.
+reccursively into unnamed structs or unions. That allows code such as
+the following to work as expected:
+
+BPF.kernel_struct_has_field('task_struct', 'rcu')
+
+Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 ---
  src/cc/libbpf.c | 28 ++++++++++++++++++----------
  1 file changed, 18 insertions(+), 10 deletions(-)
 
 diff --git a/src/cc/libbpf.c b/src/cc/libbpf.c
-index 7410ae1a..e98b8852 100644
+index 5f7a3f68..bdfde1f5 100644
 --- a/src/cc/libbpf.c
 +++ b/src/cc/libbpf.c
-@@ -1302,12 +1302,27 @@ bool bpf_has_kernel_btf(void)
+@@ -1319,12 +1319,27 @@ bool bpf_has_kernel_btf(void)
    return true;
  }
  
@@ -48,7 +54,7 @@ index 7410ae1a..e98b8852 100644
  
    btf = libbpf_find_kernel_btf();
    ret = libbpf_get_error(btf);
-@@ -1321,14 +1336,7 @@ int kernel_struct_has_field(const char *struct_name, const char *field_name)
+@@ -1338,14 +1353,7 @@ int kernel_struct_has_field(const char *struct_name, const char *field_name)
    }
  
    btf_type = btf__type_by_id(btf, btf_id);
@@ -65,5 +71,5 @@ index 7410ae1a..e98b8852 100644
  cleanup:
    btf__free(btf);
 -- 
-2.35.3
+2.38.1
 
