@@ -24,21 +24,17 @@
 
 
 Name:           bcc
-Version:        0.24.0
-Release:        4%{?dist}
+Version:        0.25.0
+Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
 URL:            https://github.com/iovisor/bcc
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Patch0:         %{name}-%{version}-libbpf-tools-Allow-to-use-different-cflags-for-bpf-t.patch
-Patch1:         %{name}-%{version}-biolatpcts-Build-fixes-on-recent-kernels.patch
-Patch2:         %{name}-%{version}-tools-include-blk-mq.h-in-bio-tools.patch
-Patch3:         %{name}-%{version}-C9S-libpbf-version-fixes.patch
-Patch4:         %{name}-%{version}-Revert-libbpf-1.0-changes.patch
-Patch5:         %{name}-%{version}-C9S-Fix-mdflush.patch
-Patch6:         %{name}-%{version}-biolatency-biolatpcts-biosnoop-biotop-Build-fix-for-.patch
-Patch7:         %{name}-%{version}-libbpf-tools-Fix-dropped-request-rq_disk-for-kernel-.patch
-Patch8:         %{name}-%{version}-tools-mdflush-include-blkdev.h-instead-of-genhd.h.patch
+Patch0:         %%{name}-%%{version}-bcc-support-building-with-external-libbpf-package-an.patch
+Patch2:         %%{name}-%%{version}-Fix-bpf_pseudo_fd-type-conversion-error.patch
+Patch3:         %%{name}-%%{version}-Fix-clang-15-int-to-pointer-conversion-errors.patch
+Patch4:         %%{name}-%%{version}-Fix-some-documentation-issues-4197.patch
+Patch5:         %%{name}-%%{version}-tools-nfsslower-fix-an-uninitialized-struct-error.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -60,9 +56,9 @@ BuildRequires:  ncurses-devel
 %if %{with lua}
 BuildRequires:  pkgconfig(luajit)
 %endif
-BuildRequires:  libbpf-devel >= 0.6.0, libbpf-static >= 0.6.0
+BuildRequires:  libbpf-devel >= 2:0.8.0, libbpf-static >= 2:0.8.0
 
-Requires:       libbpf >= 0.6.0
+Requires:       libbpf >= 2:0.8.0
 Requires:       tar
 Recommends:     kernel-devel
 
@@ -262,6 +258,13 @@ cp -a libbpf-tools/tmp-install/bin/* %{buildroot}/%{_sbindir}/
 %endif
 
 %changelog
+* Thu Jan 05 2023 Jerome Marchand <jmarchan@redhat.com> - 0.25.0-2
+- Rebuild for libbpf 1.0
+
+* Tue Dec 20 2022 Jerome Marchand <jmarchan@redhat.com> - 0.25.0-1
+- Rebase to v0.25.0
+- Misc documentation and man pages fixes
+
 * Tue Aug 23 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.1-4
 - Fix mdflush tool (rhbz#2108001)
 
