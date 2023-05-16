@@ -8,7 +8,7 @@
 %endif
 
 Name:           bcc
-Version:        0.24.0
+Version:        0.25.0
 Release:        2%{?dist}
 Summary:        BPF Compiler Collection (BCC)
 License:        ASL 2.0
@@ -17,6 +17,10 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         %{name}-%{version}-Manpages-remove-unstable-statement.patch
 Patch1:         %{name}-%{version}-RHEL-libbpf-version-fixes.patch
 Patch2:         %{name}-%{version}-libbpf-Allow-kernel_struct_has_field-to-reach-field-.patch
+Patch3:         %{name}-%{version}-Fix-bpf_pseudo_fd-type-conversion-error.patch
+Patch4:         %{name}-%{version}-Fix-clang-15-int-to-pointer-conversion-errors.patch
+Patch5:         %{name}-%{version}-Revert-tools-tcpaccept-Fix-support-for-v5.6-kernels.patch
+Patch6:         %{name}-%{version}-Fix-get_kprobe_functions.patch
 
 # Arches will be included as upstream support is added and dependencies are
 # satisfied in the respective arches
@@ -214,6 +218,13 @@ done
 
 
 %changelog
+* Tue Jan 10 2023 Jerome Marchand <jmarchan@redhat.com> - 0.25.0-2
+- Fix tcpdrop tool
+
+* Wed Nov 30 2022 Jerome Marchand <jmarchan@redhat.com> - 0.25.0-1
+- Rebase to bcc-0.25.0
+- Rebuild on LLVM 15
+
 * Thu Jun 23 2022 Jerome Marchand <jmarchan@redhat.com> - 0.24.0-2
 - Rebuild on libbpf 0.5.0
 

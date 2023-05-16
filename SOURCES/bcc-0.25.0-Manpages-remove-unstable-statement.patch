@@ -1,7 +1,7 @@
-From 6362a8e023cb53a523ab5a3d11bddcdbe05229fc Mon Sep 17 00:00:00 2001
+From ce407eab95f96badd1879c9c7342eeabcfd17311 Mon Sep 17 00:00:00 2001
 From: Jerome Marchand <jmarchan@redhat.com>
 Date: Tue, 6 Aug 2019 14:44:33 +0200
-Subject: [PATCH] Manpages: remove unstable statement
+Subject: [PATCH 1/3] Manpages: remove unstable statement
 
 The tools are tested before each release. They should be stable
 enough.
@@ -11,6 +11,7 @@ enough.
  man/man8/bindsnoop.8      | 2 --
  man/man8/biolatency.8     | 2 --
  man/man8/biolatpcts.8     | 2 --
+ man/man8/biopattern.8     | 2 --
  man/man8/biosnoop.8       | 2 --
  man/man8/biotop.8         | 2 --
  man/man8/bitesize.8       | 2 --
@@ -81,6 +82,7 @@ enough.
  man/man8/syncsnoop.8      | 2 --
  man/man8/syscount.8       | 2 --
  man/man8/tcpaccept.8      | 2 --
+ man/man8/tcpcong.8        | 2 --
  man/man8/tcpconnect.8     | 2 --
  man/man8/tcpconnlat.8     | 2 --
  man/man8/tcpdrop.8        | 2 --
@@ -110,10 +112,10 @@ enough.
  man/man8/xfsslower.8      | 2 --
  man/man8/zfsdist.8        | 2 --
  man/man8/zfsslower.8      | 2 --
- 104 files changed, 210 deletions(-)
+ 106 files changed, 214 deletions(-)
 
 diff --git a/man/man8/argdist.8 b/man/man8/argdist.8
-index 3033571b..91f13a33 100644
+index 75b7fe63..99291521 100644
 --- a/man/man8/argdist.8
 +++ b/man/man8/argdist.8
 @@ -191,7 +191,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -151,17 +153,17 @@ index f8fa1850..05ed95a7 100644
  Pavel Dubovitsky
  .SH SEE ALSO
 diff --git a/man/man8/biolatency.8 b/man/man8/biolatency.8
-index c13f6c8a..6beef490 100644
+index db2ef484..21c3930e 100644
 --- a/man/man8/biolatency.8
 +++ b/man/man8/biolatency.8
-@@ -105,8 +105,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -108,8 +108,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Brendan Gregg
+ Brendan Gregg, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/biolatpcts.8 b/man/man8/biolatpcts.8
 index 7a06a11d..9dd41d08 100644
@@ -176,34 +178,47 @@ index 7a06a11d..9dd41d08 100644
  .SH AUTHOR
  Tejun Heo
  .SH SEE ALSO
+diff --git a/man/man8/biopattern.8 b/man/man8/biopattern.8
+index 451d667f..70ba73e7 100644
+--- a/man/man8/biopattern.8
++++ b/man/man8/biopattern.8
+@@ -70,8 +70,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ Rocky Xing
+ .SH SEE ALSO
 diff --git a/man/man8/biosnoop.8 b/man/man8/biosnoop.8
-index 4c073f76..2b2f7434 100644
+index 24f19edf..06a85757 100644
 --- a/man/man8/biosnoop.8
 +++ b/man/man8/biosnoop.8
-@@ -79,8 +79,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -82,8 +82,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Brendan Gregg
+ Brendan Gregg, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/biotop.8 b/man/man8/biotop.8
-index ed25521f..b00bf68a 100644
+index 47392bc7..ac71d34e 100644
 --- a/man/man8/biotop.8
 +++ b/man/man8/biotop.8
-@@ -95,8 +95,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -98,8 +98,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Brendan Gregg
+ Brendan Gregg, Rocky Xing
  .SH INSPIRATION
 diff --git a/man/man8/bitesize.8 b/man/man8/bitesize.8
-index 99cdbaab..529a1e26 100644
+index 655f69e7..314560b8 100644
 --- a/man/man8/bitesize.8
 +++ b/man/man8/bitesize.8
 @@ -43,8 +43,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -279,17 +294,17 @@ index 172194d4..575941fc 100644
  Allan McAleavy
  .SH SEE ALSO
 diff --git a/man/man8/cachetop.8 b/man/man8/cachetop.8
-index 5642fa1d..1fe4067b 100644
+index bb7bb3cc..079b3cbf 100644
 --- a/man/man8/cachetop.8
 +++ b/man/man8/cachetop.8
-@@ -83,8 +83,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -90,8 +90,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Emmanuel Bretelle
+ Emmanuel Bretelle, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/capable.8 b/man/man8/capable.8
 index 342946f8..2b7d13ba 100644
@@ -317,17 +332,17 @@ index a2933d7a..c1339579 100644
  .SH AUTHOR
  Wenbo Zhang
 diff --git a/man/man8/cpudist.8 b/man/man8/cpudist.8
-index b5179102..a7825d64 100644
+index 59937baa..1d6a7198 100644
 --- a/man/man8/cpudist.8
 +++ b/man/man8/cpudist.8
-@@ -99,8 +99,6 @@ Also look in the bcc distribution for a companion _example.txt file containing
+@@ -115,8 +115,6 @@ Also look in the bcc distribution for a companion _example.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Sasha Goldshtein
+ Sasha Goldshtein, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/cpuunclaimed.8 b/man/man8/cpuunclaimed.8
 index 674be499..107ff67b 100644
@@ -433,10 +448,10 @@ index cc61a676..9a0fd3d9 100644
  Erwan Velu
  .SH INSPIRATION
 diff --git a/man/man8/drsnoop.8 b/man/man8/drsnoop.8
-index 572c0dce..3563da81 100644
+index 90ca901f..64cc1c68 100644
 --- a/man/man8/drsnoop.8
 +++ b/man/man8/drsnoop.8
-@@ -104,7 +104,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -107,7 +107,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -523,7 +538,7 @@ index fe912436..d567986b 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/filetop.8 b/man/man8/filetop.8
-index ba0cbd6e..1f818d68 100644
+index 2d5f191d..6b588ef9 100644
 --- a/man/man8/filetop.8
 +++ b/man/man8/filetop.8
 @@ -111,8 +111,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -536,7 +551,7 @@ index ba0cbd6e..1f818d68 100644
  Brendan Gregg
  .SH INSPIRATION
 diff --git a/man/man8/funccount.8 b/man/man8/funccount.8
-index 16ce4fc0..1c7b71c1 100644
+index b2cb8575..9e019d92 100644
 --- a/man/man8/funccount.8
 +++ b/man/man8/funccount.8
 @@ -104,8 +104,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -549,7 +564,7 @@ index 16ce4fc0..1c7b71c1 100644
  Brendan Gregg, Sasha Goldshtein
  .SH SEE ALSO
 diff --git a/man/man8/funcinterval.8 b/man/man8/funcinterval.8
-index 8a603998..39be3377 100755
+index 77128290..f76ff315 100644
 --- a/man/man8/funcinterval.8
 +++ b/man/man8/funcinterval.8
 @@ -114,8 +114,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -562,10 +577,10 @@ index 8a603998..39be3377 100755
  Edward Wu
  .SH SEE ALSO
 diff --git a/man/man8/funclatency.8 b/man/man8/funclatency.8
-index 3eef805b..22496d18 100644
+index 9012b832..088b26cd 100644
 --- a/man/man8/funclatency.8
 +++ b/man/man8/funclatency.8
-@@ -130,8 +130,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -131,8 +131,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -601,17 +616,17 @@ index a9d18e07..876f3983 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/hardirqs.8 b/man/man8/hardirqs.8
-index 12ae6be5..1b38779a 100644
+index aa9afb84..e74d56b3 100644
 --- a/man/man8/hardirqs.8
 +++ b/man/man8/hardirqs.8
-@@ -88,8 +88,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -95,8 +95,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Brendan Gregg, Hengqi Chen
+ Brendan Gregg, Hengqi Chen, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/inject.8 b/man/man8/inject.8
 index 2ab80dbb..85b36b6e 100644
@@ -666,10 +681,10 @@ index c0cb4c98..0b56cecc 100644
  .SH AUTHOR
  Fei Li <lifei.shirley@bytedance.com>
 diff --git a/man/man8/llcstat.8 b/man/man8/llcstat.8
-index 36dbed7d..2b554c46 100644
+index 5a28d338..7440fe3b 100644
 --- a/man/man8/llcstat.8
 +++ b/man/man8/llcstat.8
-@@ -63,8 +63,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -66,8 +66,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -679,7 +694,7 @@ index 36dbed7d..2b554c46 100644
  Teng Qin
  .SH SEE ALSO
 diff --git a/man/man8/mdflush.8 b/man/man8/mdflush.8
-index 9d10ca87..3c3b9bba 100644
+index e22c46b3..66939b25 100644
 --- a/man/man8/mdflush.8
 +++ b/man/man8/mdflush.8
 @@ -49,8 +49,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -781,10 +796,10 @@ index be5387b9..270991d8 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/offwaketime.8 b/man/man8/offwaketime.8
-index 7334b6f8..f0704e92 100644
+index 44e3b684..4f4880e3 100644
 --- a/man/man8/offwaketime.8
 +++ b/man/man8/offwaketime.8
-@@ -107,8 +107,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -110,8 +110,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -833,7 +848,7 @@ index 2164ffaf..9d272c81 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/profile.8 b/man/man8/profile.8
-index 30871afe..8523a731 100644
+index 916224a9..6339dbfa 100644
 --- a/man/man8/profile.8
 +++ b/man/man8/profile.8
 @@ -148,8 +148,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -946,17 +961,17 @@ index cd3ffa27..94432544 100644
 -.SH STABILITY
 -Unstable - in development.
 diff --git a/man/man8/softirqs.8 b/man/man8/softirqs.8
-index a9a14414..df2fc90b 100644
+index fa475f78..311fd0e6 100644
 --- a/man/man8/softirqs.8
 +++ b/man/man8/softirqs.8
-@@ -85,8 +85,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -99,8 +99,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHORS
- Brendan Gregg, Sasha Goldshtein
+ Brendan Gregg, Sasha Goldshtein, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/solisten.8 b/man/man8/solisten.8
 index 4d8ffe95..fd863447 100644
@@ -982,10 +997,10 @@ index ffad57c5..df80437f 100644
  Jiri Olsa
  .SH SEE ALSO
 diff --git a/man/man8/sslsniff.8 b/man/man8/sslsniff.8
-index df81664b..1d2749fa 100644
+index 4b80191a..86219f8a 100644
 --- a/man/man8/sslsniff.8
 +++ b/man/man8/sslsniff.8
-@@ -86,8 +86,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -108,8 +108,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1021,10 +1036,10 @@ index c0555043..d1560b3c 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/swapin.8 b/man/man8/swapin.8
-index c5ef1ffc..89600460 100644
+index 9ef2eb9c..7347899d 100644
 --- a/man/man8/swapin.8
 +++ b/man/man8/swapin.8
-@@ -50,8 +50,6 @@ Also look in the bcc distribution for a companion _examples.txt file
+@@ -56,8 +56,6 @@ Also look in the bcc distribution for a companion _examples.txt file
  containing example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1047,17 +1062,17 @@ index 8543f213..cd7b0629 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/syscount.8 b/man/man8/syscount.8
-index d13793be..88343e14 100644
+index 8c245dd8..54f9fe66 100644
 --- a/man/man8/syscount.8
 +++ b/man/man8/syscount.8
-@@ -102,8 +102,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -108,8 +108,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
 -.SH STABILITY
 -Unstable - in development.
  .SH AUTHOR
- Sasha Goldshtein
+ Sasha Goldshtein, Rocky Xing
  .SH SEE ALSO
 diff --git a/man/man8/tcpaccept.8 b/man/man8/tcpaccept.8
 index 05b79693..6dd35301 100644
@@ -1071,6 +1086,19 @@ index 05b79693..6dd35301 100644
 -Unstable - in development.
  .SH AUTHOR
  Brendan Gregg
+ .SH SEE ALSO
+diff --git a/man/man8/tcpcong.8 b/man/man8/tcpcong.8
+index 877ed805..3fd0a253 100644
+--- a/man/man8/tcpcong.8
++++ b/man/man8/tcpcong.8
+@@ -128,8 +128,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+ example usage, output, and commentary for this tool.
+ .SH OS
+ Linux
+-.SH STABILITY
+-Unstable - in development.
+ .SH AUTHOR
+ jacky gan
  .SH SEE ALSO
 diff --git a/man/man8/tcpconnect.8 b/man/man8/tcpconnect.8
 index 0ea84686..04952d74 100644
@@ -1138,7 +1166,7 @@ index 0b643d11..aebdab73 100644
  Brendan Gregg
  .SH SEE ALSO
 diff --git a/man/man8/tcprtt.8 b/man/man8/tcprtt.8
-index 1ed32d6e..4ccf88e0 100644
+index fcd8bfe9..4ee6b8b5 100644
 --- a/man/man8/tcprtt.8
 +++ b/man/man8/tcprtt.8
 @@ -95,8 +95,6 @@ Also look in the bcc distribution for a companion _examples.txt file containing
@@ -1241,10 +1269,10 @@ index da5edf37..f7e459da 100644
  .SH AUTHOR
  Sasha Goldshtein
 diff --git a/man/man8/trace.8 b/man/man8/trace.8
-index acfff58f..17aa20bc 100644
+index c4417e5f..bd1b11b2 100644
 --- a/man/man8/trace.8
 +++ b/man/man8/trace.8
-@@ -216,7 +216,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
+@@ -217,7 +217,5 @@ Also look in the bcc distribution for a companion _examples.txt file containing
  example usage, output, and commentary for this tool.
  .SH OS
  Linux
@@ -1448,5 +1476,5 @@ index d1e2f9c1..31d382f6 100644
  Brendan Gregg
  .SH SEE ALSO
 -- 
-2.35.3
+2.38.1
 
